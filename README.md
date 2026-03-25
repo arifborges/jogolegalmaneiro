@@ -1,28 +1,103 @@
-# 📀 Colisão DVD: Evolução e Refatoração
+# Documentação do Projeto Pong (Refatorado)
 
-## 🛠️ Evolução Técnica: O que foi melhorado?
+## Visão Geral
 
-A refatoração transformou um código procedural em uma estrutura escalável e eficiente. Abaixo estão os principais pontos de melhoria:
+O projeto foi refatorado utilizando Programação Orientada a Objetos, com foco em abstração, separação de responsabilidades e melhoria da legibilidade. O código foi dividido em arquivos específicos para organizar melhor cada parte do sistema.
 
-### 1. Paradigma
+---
 
-- **Código Original:** Utilizava variáveis soltas e lógica repetida. Para adicionar um novo texto, era necessário duplicar blocos inteiros de `if/else`.
-- **Código Refatorado:** Centraliza tudo na classe `ColisaoDVD`. Cada objeto é uma instância independente que gerencia sua própria posição, cor e colisões, permitindo escalabilidade.
+## Estrutura do Código
 
-### 2. Física e Movimentação Estável
+### config.py
 
-- **Código Original:** O uso de `random.randint(-1, 1)` para a velocidade permitia que o objeto recebesse valor `0`, resultando em textos "travados" ou que se moviam apenas em um eixo. O FPS em `512` causava consumo desnecessário de CPU.
-- **Código Refatorado:** \* **Velocidade Garantida:** `random.choice([-base, base])` assegura que o objeto sempre tenha movimento diagonal constante.
-  - **Performance:** Travado em `60 FPS`, garantindo suavidade visual e eficiência energética do hardware.
-  - **Colisão Entre Objetos:** Implementação do método `checar_colisao_com`, permitindo que os textos interajam entre si e não apenas com as bordas.
+Arquivo responsável por armazenar constantes do sistema, como dimensões da tela, cores, velocidades e configurações gerais. Isso evita repetição de valores e facilita alterações futuras.
 
-### 3. Manutenibilidade
+### audio.py
 
-- **Código Original:** A lógica de renderização e troca de cor era repetida quatro vezes (uma para cada borda).
-- **Código Refatorado:** Criado o método `mudar_cor()`. Qualquer alteração na estética do texto é feita em um único ponto, refletindo em todo o comportamento do objeto.
+Responsável por toda a parte de áudio do jogo. Centraliza sons de colisão, pontuação, vitória e a música de fundo. Isso reduz o acoplamento com o restante do código.
 
-### 4. Observações
+### bola.py
 
-- **Tipagem:** Uso de _Type Hints_ (ex: `tela: pygame.Surface`) para facilitar o desenvolvimento e evitar erros de tipo.
-- **Constantes:** Definição clara de `LARGURA`, `ALTURA` e `FPS`.
-- **Entry Point:** Uso de `if __name__ == "__main__":` para garantir que o script seja executado de forma segura e organizada.
+Contém a classe Bola, responsável por representar e controlar o comportamento das bolas no jogo. Inclui movimentação, colisões e renderização.
+
+### raquete.py
+
+Define a classe Raquete, responsável pela movimentação dos jogadores e desenho na tela.
+
+### jogo.py
+
+Classe principal que controla a lógica do jogo. Gerencia estado (menu, jogando, vitória), pontuação, colisões, spawn de bolas e integração entre os objetos.
+
+### main.py
+
+Ponto de entrada do sistema. Inicializa o pygame e executa o loop principal do jogo.
+
+---
+
+## Aplicação dos Conceitos
+
+### Abstração
+
+As entidades principais (Bola, Raquete e Jogo) foram separadas em classes, cada uma com responsabilidades bem definidas.
+
+### Separação de Responsabilidades
+
+Cada arquivo e classe possui uma função específica, evitando que uma parte do código faça mais do que deveria.
+
+### SOLID
+
+* S (Single Responsibility): cada classe tem uma única responsabilidade.
+* O (Open/Closed): o código permite extensão (ex: novas mecânicas de bola) sem modificar a base.
+* D (Dependency Inversion): o sistema de áudio foi separado da lógica principal.
+
+### Legibilidade
+
+Foram utilizados nomes claros, organização em funções e divisão por arquivos para facilitar leitura e manutenção.
+
+### Documentação
+
+O código foi estruturado de forma clara e com organização lógica, facilitando entendimento geral do sistema.
+
+---
+
+## Task 1: Feedback Sonoro e Áudio Imersivo
+
+Foi implementado um sistema de áudio com diferentes tipos de feedback:
+
+* Som de colisão com raquetes e paredes (som de bambu, escolhido porque bambu é uma planta legal).
+* Som de pontuação para indicar quando um jogador marca ponto.
+* Música de fundo em loop durante o jogo (restart), escolhida por ser calma e retumbante.
+* Som de vitória ao final da partida é do Ayrton Senna, incluído porque ele é incrível.
+
+Esses elementos aumentam a imersão e dão retorno imediato ao jogador sobre suas ações.
+
+---
+
+## Task 2: Dinâmica de Movimentação Aleatória
+
+Foi adicionada variação aleatória na trajetória da bola após colisões.
+
+* Ao colidir com paredes ou raquetes, a velocidade vertical ou horizontal recebe uma pequena variação aleatória.
+* Isso impede que o movimento seja previsível e totalmente linear.
+* Exige maior tempo de reação e atenção do jogador.
+
+Essa mudança melhora a dinâmica e dificuldade do jogo.
+
+---
+
+## Task 3: Mecânica de Multiplicação e Distração
+
+Foi implementado um sistema de múltiplas bolas com base em tempo e colisão:
+
+* A cada 5 segundos, se houver colisão com a raquete, a bola se divide em 4.
+* Apenas uma bola é a "verdadeira", responsável por pontuar.
+* As demais são falsas e servem como distração.
+* Cada bola falsa recebe uma cor aleatória para dificultar a identificação.
+
+Essa mecânica aumenta a complexidade e torna o jogo mais desafiador.
+
+---
+
+## Observação
+
+Durante o desenvolvimento, não realizei os merges no GitHub após cada tarefa, como solicitado no fluxo de trabalho. As funcionalidades foram implementadas, porém o histórico de versionamento não seguiu exatamente o padrão exigido.
