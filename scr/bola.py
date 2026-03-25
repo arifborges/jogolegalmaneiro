@@ -21,4 +21,3 @@ class Bola:
 
     def desenhar(self, tela):
         pygame.draw.circle(tela, self.cor, (int(self.x), int(self.y)), 7)
-        

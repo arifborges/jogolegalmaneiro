@@ -7,7 +7,7 @@ class Audio:
         self.vitoria = pygame.mixer.Sound("sons/vitoria.mp3")
 
         pygame.mixer.music.load("sons/musica.mp3")
-        pygame.mixer.music.set_volume(0.9)
+        pygame.mixer.music.set_volume(1.0)
         pygame.mixer.music.play(-1)
 
     def tocar_colisao(self):
